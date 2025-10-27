@@ -142,12 +142,7 @@ button:hover {
     4px;
   gap: 20px;
 }
-
-@media (width > width > 50em) {
-  .grid-main {
-    grid-template-columns: 1fr min(100% - 80px, 50rem) 1fr;
-  }
-}
+  
 
 .topnav {
   display: flex;
@@ -165,14 +160,52 @@ button:hover {
 
 .gray-block {
   display: none;
-  width: 255px;
+  /* width: 255px; */
   height: 240px;
-  border-radius: 20px;
+  border-radius: 20px 0 0 20px;
   background-color: var(--gray-lt);
 }
 
-@media (width > 75em) {
+/* MEDIA QUERIES */
+
+/* 800px */
+@media (width > 50em) {
+  .grid-main {
+    grid-template-columns: 10px 
+      repeat(6, calc((100% - 80px - 30px * 5)/6)) 
+      10px;
+    gap: 30px;
+  }
+
+  .hero-text {
+    grid-column: 2 / 5;
+  }
+
+  .hero-image {
+    grid-column: 5 / -1;
+  }
+}
+
+
+/* 1200px */
+@media (width >= 75em) {
+  .grid-main {
+    grid-template-columns: 1fr 
+      repeat(12, calc((69.375rem - 30px * 11)/12)) 
+      1fr;
+    gap: 30px;
+  }
+
+  .hero-text {
+    grid-column: 2 / 8;
+  }
+
+  .hero-image {
+    grid-column: 8 / -2;
+  }
+
   .gray-block {
+    grid-column: -2 / -1;
     display: block;
   }
 }
