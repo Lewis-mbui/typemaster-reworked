@@ -55,7 +55,6 @@ body {
   padding-block: 24px;
   color: var(--blue);
   min-height: 100vh;
-  margin-bottom: 60vh
 }
 
 h1,
@@ -77,6 +76,10 @@ h1 {
 
 h2 {
   font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
 }
 
 p {
@@ -123,14 +126,6 @@ picture {
   border-radius: 20px;
   overflow: hidden;
 }
-
-/* picture.flush-left {
-  border-radius: 0 20px 20px 0;
-}
-
-picture.flush-right {
-  border-radius: 20px 0 0 20px;
-} */
 
 .button {
   font-size: 1rem;
@@ -264,6 +259,46 @@ picture.flush-right {
   align-items: center;
 }
 
+.features {
+  row-gap: var(--space-med);
+  padding-block-start: var(--space-lg);
+}
+
+.feature {
+  grid-column: 2 / span 3;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.feature .icon {
+  background-color: var(--orange);
+  margin-block-end: 48px;
+  width: 4.06rem;
+  height: 4.06rem;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.feature .icon img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.feature h3 {
+  margin-block-end: 24px;
+}
+
+footer {
+  text-align: center;
+  padding-block-start: var(--space-lg);
+}
+
+footer > p {
+  margin-inline: auto;
+}
 /* MEDIA QUERIES */
 
 /* 700px */
@@ -271,6 +306,7 @@ picture.flush-right {
   :root {
     --space-sm: 40px;
     --space-med: 72px;
+    --space-lg: 140px;
   }
 
   .button {
@@ -311,11 +347,30 @@ picture.flush-right {
     align-items: center;
     text-align: left;
   }
+
+  .feature:nth-child(even) {
+    grid-column: 5 / span 3;
+  }
+
+  /* */
+
+  .feature {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .feature h3 {
+    max-width: 14ch;
+  }
 }
 
 
 /* 1200px */
 @media (width >= 75em) {
+  :root {
+    --space-lg: 160px;
+  }
+
   .grid-main {
     grid-template-columns: 1fr 
       repeat(12, calc((69.375rem - 30px * 11)/12)) 
@@ -361,5 +416,18 @@ picture.flush-right {
   .details-text {
     grid-column: 11 / -2;
     flex-direction: column;
+  }
+
+  .feature,
+  .feature:nth-child(even) {
+    grid-column-start: auto;
+  }
+
+  .feature:nth-child(2) {
+    margin-top: 34px;
+  } 
+
+  .feature:nth-child(1) {
+    grid-column-start: 2;
   }
 }
