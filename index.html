@@ -9,7 +9,7 @@
   <body>
     <header>
       <nav class="grid-main topnav">
-        <a href="">
+        <a href="#">
           <img
             src="/assets/shared/logo.svg"
             width="40"
@@ -23,26 +23,31 @@
 
     <main>
       <section class="grid-main hero">
-        <!-- <div class="grid-content"> -->
         <div class="hero-text">
-          <h1>Typemaster Keyboard</h1>
-          <p>
+          <h1 class="headline">Typemaster Keyboard</h1>
+          <p class="description">
             Improve your productivity and gaming without breaking the bank.
             Upgrade to a high quality mechanical typing experience.
           </p>
-          <div>
-            <button class="button orange">Pre-order now</button>
-            <p><strong class="caps">Release on 5/27</strong></p>
-          </div>
+          <button class="button orange">Pre-order now</button>
+          <p class="info"><strong class="caps">Release on 5/27</strong></p>
         </div>
-        <img
-          src="/assets/desktop/image-keyboard.jpg"
-          class="hero-image"
-          alt="mechanical keyboard"
-          width="1080"
-          height="960"
-        />
-        <!-- </div> -->
+        <picture class="hero-image">
+          <source
+            media="(width >= 75em)"
+            srcset="/assets/desktop/image-keyboard.jpg"
+          />
+          <source
+            media="(width >= 43.75em)"
+            srcset="/assets/tablet/image-keyboard.jpg"
+          />
+          <img
+            src="/assets/mobile/image-keyboard.jpg"
+            alt="mechanical keyboard"
+            width="1080"
+            height="960"
+          />
+        </picture>
         <div class="gray-block"></div>
       </section>
     </main>
